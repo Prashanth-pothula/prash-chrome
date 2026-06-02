@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrashChrome | Chrome Reference Console</title>
+  <link rel="stylesheet" href="./styles.css">
+  <!-- Lucide Icons for premium visual representations -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Sidebar Brand & Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo">
+          <!-- Multi-color Google-like SVG Circle -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#e8eaed" stroke-width="2" />
+            <path d="M 50 15 A 35 35 0 0 1 85 50 L 50 50 Z" fill="#EA4335" />
+            <path d="M 85 50 A 35 35 0 0 1 50 85 L 50 50 Z" fill="#FBBC05" />
+            <path d="M 50 85 A 35 35 0 0 1 15 50 L 50 50 Z" fill="#34A853" />
+            <path d="M 15 50 A 35 35 0 0 1 50 15 L 50 50 Z" fill="#4285F4" />
+            <circle cx="50" cy="50" r="18" fill="#202124" />
+            <circle cx="50" cy="50" r="14" fill="#8ab4f8" />
+          </svg>
+        </div>
+        <span class="brand-name">PrashChrome</span>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a class="nav-link active" data-tab="shortcuts">
+              <i data-lucide="keyboard"></i> DevTools Shortcuts
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="flags">
+              <i data-lucide="toggle-left"></i> Custom Flags
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="manifest-gen">
+              <i data-lucide="file-code"></i> Manifest v3 Generator
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="console-snippets">
+              <i data-lucide="terminal"></i> Console Snippets
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-tab="web-vitals">
+              <i data-lucide="zap"></i> Core Web Vitals
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>PrashChrome Console</p>
+        <p>Reference Guide v1.0</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-wrapper">
+      
+      <!-- Top Search & Option Header -->
+      <div class="search-console-wrapper">
+        <div class="search-input-container">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" class="search-input" id="universal-search" placeholder="Type key combinations, flags, or categories to search instantly...">
+        </div>
+        
+        <div class="os-switcher" id="shortcut-os-switcher">
+          <button class="os-btn active" data-os="windows">Windows / Linux</button>
+          <button class="os-btn" data-os="mac">macOS</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SHORTCUTS -->
+      <section id="shortcuts" class="tab-section active">
+        <div class="section-meta">
+          <h1 class="section-title">DevTools Shortcuts</h1>
+          <p class="section-desc">Instantly lookup shortcuts for Chrome Developer Tools. Use the search bar above to filter commands instantly.</p>
+        </div>
+
+        <div class="ref-grid-3x" id="shortcuts-grid">
+          <!-- Injected dynamically by main.js to allow OS and Search filtering -->
+        </div>
+      </section>
+
+      <!-- TAB 2: FLAGS -->
+      <section id="flags" class="tab-section">
+        <div class="section-meta">
+          <h1 class="section-title">Chrome Performance Flags</h1>
+          <p class="section-desc">Enable experimental Chrome settings in <code>chrome://flags</code> to speed up page rendering, scripting, and downloads.</p>
+        </div>
+
+        <div class="flag-list-wrapper" id="flags-list-container">
+          <!-- Injected dynamically by main.js -->
+        </div>
+      </section>
+
+      <!-- TAB 3: MANIFEST GENERATOR -->
+      <section id="manifest-gen" class="tab-section">
+        <div class="section-meta">
+          <h1 class="section-title">Manifest v3 Extension Generator</h1>
+          <p class="section-desc">Instantly build extension config descriptors. Adjust inputs to compile your <code>manifest.json</code> dynamically.</p>
+        </div>
+
+        <div class="layout-split">
+          <!-- Form Configurator -->
+          <div class="generator-form-panel">
+            <h2 class="form-label" style="font-size:1.1rem; color:#fff; margin-bottom:1.5rem;">Configuration Parameters</h2>
+            
+            <div class="form-group">
+              <label class="form-label" for="ext-name">Extension Name</label>
+              <input type="text" id="ext-name" value="Prash Extension Tool">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="ext-version">Version</label>
+                <input type="text" id="ext-version" value="1.0.0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ext-action">UI Action Type</label>
+                <select id="ext-action">
+                  <option value="popup">Popup UI Window</option>
+                  <option value="none">No UI Action (Background only)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ext-desc">Description</label>
+              <textarea id="ext-desc" rows="2" style="resize: none;">A custom-configured Google Chrome Extension framework.</textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">API Permissions</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" class="perm-check" value="storage" checked> storage</label>
+                <label class="checkbox-label"><input type="checkbox" class="perm-check" value="activeTab" checked> activeTab</label>
+                <label class="checkbox-label"><input type="checkbox" class="perm-check" value="tabs"> tabs</label>
+                <label class="checkbox-label"><input type="checkbox" class="perm-check" value="scripting"> scripting</label>
+                <label class="checkbox-label"><input type="checkbox" class="perm-check" value="contextMenus"> contextMenus</label>
+                <label class="checkbox-label"><input type="checkbox" class="perm-check" value="declarativeContent"> declarativeContent</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Background Service Worker</label>
+              <label class="checkbox-label" style="margin-top: 4px;">
+                <input type="checkbox" id="ext-worker" checked> Enable <code>background.js</code> service worker
+              </label>
+            </div>
+          </div>
+
+          <!-- Code Panel -->
+          <div class="code-panel">
+            <div class="code-panel-header">
+              <span class="code-title">manifest.json</span>
+              <button class="btn btn-primary btn-sm" id="btn-copy-manifest">
+                <i data-lucide="copy" style="width:14px;height:14px;"></i> Copy Code
+              </button>
+            </div>
+            <div class="code-editor-container">
+              <pre><code id="manifest-output-box"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CONSOLE SNIPPETS -->
+      <section id="console-snippets" class="tab-section">
+        <div class="section-meta">
+          <h1 class="section-title">DevTools Console Snippets</h1>
+          <p class="section-desc">Utility scripts you can copy and paste into the Chrome Console panel to inspect, clean, or audit target webpages.</p>
+        </div>
+
+        <div class="ref-grid-3x" id="snippets-container">
+          <!-- Injected dynamically by main.js -->
+        </div>
+      </section>
+
+      <!-- TAB 5: WEB VITALS -->
+      <section id="web-vitals" class="tab-section">
+        <div class="section-meta">
+          <h1 class="section-title">Core Web Vitals Guide</h1>
+          <p class="section-desc">Google Chrome metrics defining page speed, responsiveness, and visual stability thresholds.</p>
+        </div>
+
+        <div class="vitals-grid">
+          <div class="vitals-card">
+            <div style="display:flex; justify-content:center; margin-bottom:12px; color:var(--chrome-blue);">
+              <i data-lucide="hourglass" style="width:36px;height:36px;"></i>
+            </div>
+            <h2 class="form-label" style="font-size:1.1rem; color:#fff; text-align:center;">Largest Contentful Paint (LCP)</h2>
+            <p class="section-desc" style="margin-bottom:1rem; text-align:center;">Measures loading performance. Core loading asset must display quickly.</p>
+            <div class="vitals-rating" style="color:var(--chrome-green);">
+              ≤ 2.5<span class="vitals-rating-unit">sec</span>
+            </div>
+            <span class="vitals-badge badge-good">Good Target</span>
+          </div>
+
+          <div class="vitals-card">
+            <div style="display:flex; justify-content:center; margin-bottom:12px; color:var(--chrome-yellow);">
+              <i data-lucide="mouse-pointer-click" style="width:36px;height:36px;"></i>
+            </div>
+            <h2 class="form-label" style="font-size:1.1rem; color:#fff; text-align:center;">Interaction to Next Paint (INP)</h2>
+            <p class="section-desc" style="margin-bottom:1rem; text-align:center;">Measures user interface responsiveness. Evaluates typing, clicks, and taps.</p>
+            <div class="vitals-rating" style="color:var(--chrome-green);">
+              ≤ 200<span class="vitals-rating-unit">ms</span>
+            </div>
+            <span class="vitals-badge badge-good">Good Target</span>
+          </div>
+
+          <div class="vitals-card">
+            <div style="display:flex; justify-content:center; margin-bottom:12px; color:var(--chrome-red);">
+              <i data-lucide="layout" style="width:36px;height:36px;"></i>
+            </div>
+            <h2 class="form-label" style="font-size:1.1rem; color:#fff; text-align:center;">Cumulative Layout Shift (CLS)</h2>
+            <p class="section-desc" style="margin-bottom:1rem; text-align:center;">Measures visual stability. Pages shouldn't shift contents unexpectedly.</p>
+            <div class="vitals-rating" style="color:var(--chrome-green);">
+              ≤ 0.1
+            </div>
+            <span class="vitals-badge badge-good">Good Target</span>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:2rem; background-color:var(--bg-card); border:1px solid var(--border-color); padding:1.5rem; border-radius:var(--border-radius-md);">
+          <h3 class="form-label" style="font-size:1.1rem; color:#fff; margin-bottom:12px;">How to Audit Core Web Vitals in Chrome</h3>
+          <p class="section-desc" style="line-height:1.6; margin-bottom:12px;">
+            1. Press <kbd>F12</kbd> or <kbd>Ctrl+Shift+I</kbd> to open Chrome Developer Tools.<br>
+            2. Choose the **Lighthouse** or **Performance** panel.<br>
+            3. Select **Analyze page load** to capture metrics under mobile or desktop viewport profiles.<br>
+            4. Alternatively, use Chrome's **Performance Insights** tab for guided Core Web Vitals diagnostics.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Action Toast Notifications -->
+  <div class="copy-feedback-toast" id="copy-toast">
+    <i data-lucide="check-circle" style="color:var(--chrome-green);width:18px;height:18px;"></i>
+    <span id="toast-text">Copied to Clipboard!</span>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
